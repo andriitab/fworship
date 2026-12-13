@@ -113,6 +113,18 @@
             filter: saturate(1.05) contrast(1.05);
         }
 
+        /* Великий логотип у кінці після фотоальбому без білого/світлого фону */
+        .footer-logo-img {
+            width: 80%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: lighten;
+            filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.55));
+        }
+
         #gallery.gallery-highlight {
             box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.35);
             border-radius: 16px;
@@ -135,12 +147,12 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- ШАПКА -->
+    <!-- ШАПКА (без лого вгорі) -->
     <header id="siteHeader" class="sticky top-0 z-40 transition-all duration-200">
         <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="#about" class="flex items-center gap-3 min-w-0">
-                <span class="rounded-md bg-white/95 px-2 py-1 inline-flex items-center shrink-0">
-                    <img src="logo.png" alt="F.Worship" class="h-5 w-auto object-contain">
+            <a href="#about" class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                    F.Worship
                 </span>
                 <span class="hidden sm:inline text-white/20">/</span>
                 <span class="hidden sm:inline font-mono text-[11px] tracking-[0.16em] uppercase text-stone-400 truncate">
@@ -195,22 +207,18 @@
 
         <!-- 1. ВІЗИТІВКА / ПРО НАС -->
         <section id="about" class="pt-2">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-                <div class="lg:col-span-5 space-y-5">
-                    <div class="inline-flex items-center gap-3 rounded-xl bg-white/95 px-3.5 py-2 shadow-sm">
-                        <img src="logo.png" alt="F.Worship" class="h-8 sm:h-9 w-auto object-contain">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase text-amberwarm/90">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amberwarm"></span>
+                        <span>Група прославлення · Vineyard Ukraine</span>
                     </div>
 
-                    <div class="space-y-2">
-                        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-amberwarm/90">
-                            Група прославлення · Vineyard Ukraine
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-snug">
-                            Живий звук, власні аранжування та простір спільного поклоніння.
-                        </h1>
-                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-snug">
+                        Живий звук, власні аранжування та простір спільного поклоніння.
+                    </h1>
 
-                    <p class="text-sm sm:text-[15px] text-stone-300 leading-relaxed">
+                    <p class="text-sm sm:text-[15px] text-stone-300 leading-relaxed max-w-2xl">
                         Ми граємо в церкві «Сім'я Христа» в Ужгороді, збираємо тексти, акорди та тональності команди в одному місці й ділимося моментами зі сцен та репетицій — без зайвої складності, у живому ритмі служіння Ісусу Христу.
                     </p>
 
@@ -224,19 +232,32 @@
                             <span>Instagram</span>
                         </a>
                     </div>
+
+                    <!-- Легкі лічильники без рамок -->
+                    <div class="flex items-center gap-8 pt-4 border-t hairline font-mono">
+                        <div>
+                            <div id="songCount" class="text-xl sm:text-2xl font-bold text-white leading-none">0</div>
+                            <div class="text-[10px] tracking-[0.18em] uppercase text-stone-400 mt-1.5">Пісень</div>
+                        </div>
+                        <div class="w-px h-7 bg-white/10"></div>
+                        <div>
+                            <div id="statSectionCount" class="text-xl sm:text-2xl font-bold text-white leading-none">0</div>
+                            <div class="text-[10px] tracking-[0.18em] uppercase text-stone-400 mt-1.5">Розділів</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="lg:col-span-7">
+                <div class="lg:col-span-5">
                     <div role="button" tabindex="0"
                          class="rounded-2xl overflow-hidden border hairline bg-surfaceSoft cursor-pointer group"
                          onkeydown="activateOnKey(event)"
                          onclick="openDriveGallery()"
                          title="Натисніть, щоб відкрити фотоальбом з Диска">
-                        <div class="aspect-[16/10] w-full overflow-hidden relative">
+                        <div class="aspect-[4/3] w-full overflow-hidden relative">
                             <img src="team1.jpg" alt="Команда F.Worship"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-                            <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
                                 <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-stone-200/90">
                                     F.Worship · Ужгород
                                 </span>
@@ -308,6 +329,11 @@
                     Завантаження фотографій...
                 </div>
             </div>
+        </section>
+
+        <!-- 4. ВЕЛИКИЙ ЛОГОТИП ПІСЛЯ ФОТОАЛЬБОМУ -->
+        <section id="brandLogoSection" aria-label="Логотип F.Worship" class="pt-4 border-t hairline flex justify-center items-center">
+            <img src="logo.png" alt="F.Worship" class="footer-logo-img">
         </section>
     </main>
 
@@ -409,6 +435,7 @@
                     currentFolder = rootData;
                     checkUrlFolderPosition();
                     renderCurrentFolder(false);
+                    updateCounters();
                 } catch (e) { console.error('Помилка читання LocalStorage:', e); }
             }
 
@@ -421,6 +448,7 @@
                 rootData = result.data;
                 currentFolder = (currentFolder && findFolderById(rootData, currentFolder.id)) || rootData;
                 renderCurrentFolder(false);
+                updateCounters();
             } catch (e) { console.error('Помилка оновлення репертуару:', e); }
         }
 
@@ -436,6 +464,17 @@
             const folderId = new URLSearchParams(location.search).get('folder');
             const target = folderId && findFolderById(rootData, folderId);
             if (target) currentFolder = target;
+        }
+
+        function countAllSongs(folder) {
+            return (folder.songs ? folder.songs.length : 0) +
+                (folder.subfolders || []).reduce((sum, sub) => sum + countAllSongs(sub), 0);
+        }
+
+        function updateCounters() {
+            if (!rootData) return;
+            $('songCount').innerText = countAllSongs(rootData);
+            $('statSectionCount').innerText = rootData.subfolders ? rootData.subfolders.length : 0;
         }
 
         function findFolderById(folder, id) {
